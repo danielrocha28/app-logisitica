@@ -1,0 +1,1 @@
+docker run -d -p 27016:27016 --name tmlogistica-db mongo:4.2
