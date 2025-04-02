@@ -1,12 +1,20 @@
-import { IsEmail, MinLen } from "encore.dev/validate";
+import { IsEmail, MinLen, IsEnum } from "encore.dev/validate";
+
+export enum UserRole {
+  ADMIN = "admin",
+  USER = "user",
+}
 
 export interface PostRequest {
   body: {
-    name: string & MinLen<3>,
-    email: string & IsEmail;
-  }
+    username: string & MinLen<3>;  
+    password: string & MinLen<6>;  
+    email: string & IsEmail;       
+    role: UserRole;                
+  };
 }
 
 export interface PostResponse {
-  message: string
+  message: string;
+  success: boolean;
 }
