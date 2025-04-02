@@ -1,1 +1,1 @@
-docker run -d -p 27016:27016 --name tmlogistica-db mongo:4.2
+docker run -d -p 27016:27017 --name tmlogistica-db mongo --bind_ip 0.0.0.0
