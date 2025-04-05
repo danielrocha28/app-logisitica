@@ -10,13 +10,16 @@
     "dev": "env $(cat .env) encore run"
   },
   "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
     "@types/node": "^20.5.7",
     "typescript": "^5.2.2",
     "vitest": "^1.5.0"
   },
   "dependencies": {
+    "bcrypt": "^5.1.1",
     "encore.dev": "^1.46.14",
-    "mongodb": "^6.15.0"
+    "mongodb": "^6.15.0",
+    "mongoose": "^8.13.2"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "^4.13.0"

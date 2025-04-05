@@ -1,0 +1,1 @@
+encore exec ../migrate/create-user.ts
