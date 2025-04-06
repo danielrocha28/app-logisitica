@@ -39,7 +39,7 @@ class MongoClient {
 }
 
 type ModelMap = typeof Models;
-type MongoClientWithModels = MongoClient & {
+export type MongoClientWithModels = MongoClient & {
   [K in keyof ModelMap]: ModelMap[K];
 };
 

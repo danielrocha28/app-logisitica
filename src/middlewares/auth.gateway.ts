@@ -14,7 +14,6 @@ export const auth = authHandler<AuthParams, AuthData>(
     async (params) => {
         const authHeader = params.authorization;
         if (!authHeader) throw APIError.invalidArgument("Missing 'Authorization' header.");
-
         if (!authHeader.startsWith("Bearer ")) throw APIError.invalidArgument("Invalid 'Authorization' header format. Expected 'Bearer <token>'.");
 
         const token = authHeader.replace("Bearer ", "").trim();
