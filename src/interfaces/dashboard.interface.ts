@@ -1,8 +1,19 @@
-import { IsEmail, MinLen } from "encore.dev/validate";
+import { IsEmail, MinLen } from "encore.dev/validate"
 
-export interface GetRequest {
+export interface GetMetricsDTO {
 }
 
-export interface GetResponse {
+export interface GetMetricsResponse {
   routes: string[]
+}
+
+export interface CreateUserDTO {
+  body: {
+    name: string & MinLen<3>,
+    email: string & IsEmail
+  }
+}
+
+export interface CreateUserResponse {
+  message: string
 }

@@ -1,7 +1,7 @@
 import { Schema, model } from 'mongoose';
 
 const schema = new Schema({
-  userId: { type: Schema.Types.ObjectId, ref: 'User' }
+  userID: { type: Schema.Types.ObjectId, ref: 'User' }
 });
 
 export const MODEL_NAME = 'Driver';

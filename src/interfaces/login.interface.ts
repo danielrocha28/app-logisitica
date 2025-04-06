@@ -1,12 +1,13 @@
-import { IsEmail, MinLen } from "encore.dev/validate";
+import { IsEmail, MinLen,  } from "encore.dev/validate";
 
-export interface PostRequest {
+export interface SignInDTO {
   body: {
-    name: string & MinLen<3>,
-    email: string & IsEmail;
+    email: string & IsEmail,
+    password: string & MinLen<6>
   }
 }
 
-export interface PostResponse {
-  message: string
+export interface SignInResponse {
+  jwt: string,
+  expires_in: number
 }

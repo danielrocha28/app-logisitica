@@ -1,1 +1,1 @@
-encore exec ../migrate/create-user.ts
+bun migrate/create-admin-user.ts

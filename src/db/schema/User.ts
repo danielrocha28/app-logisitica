@@ -6,12 +6,12 @@ const schema = new Schema({
   email: { type: String, required: true },
   avatar: String,
   password: { type: String, required: true },
+  role: { type: String, required: true }
 });
 
 schema.pre("save", async function (next) {
     const user = this;
-  
-    if (!user.isModified("password")) return next(); // só hash se a senha foi modificada
+    if (!user.isModified("password")) return next();
     try {
       const salt = await bcrypt.genSalt(13);
       user.password = await bcrypt.hash(user.password, salt);

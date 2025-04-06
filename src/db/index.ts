@@ -1,10 +1,9 @@
-import { error, info } from 'encore.dev/log';
 import mongoose from 'mongoose';
 import { Models, type CollectionsEnum } from './schema/index';
 
 const mongoURI = process.env.MONGO_URI;
 if (!mongoURI) {
-  error('variable mongoURI not found');
+  throw new Error('variable mongoURI not found');
   process.exit(1);
 }
 
@@ -25,13 +24,13 @@ class MongoClient {
   async connect() {
     await mongoose.connect(this.MONGO_URI);
     this.isConnected = true;
-    info('MongoDB connected');
+    console.log('MongoDB connected');
   }
 
   async disconnect() {
     await mongoose.disconnect();
     this.isConnected = false;
-    info('MongoDB disconnected');
+    console.log('MongoDB disconnected');
   }
 
   getCollection(collectionName: CollectionsEnum) {
