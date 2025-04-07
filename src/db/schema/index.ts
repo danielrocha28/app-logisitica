@@ -5,13 +5,8 @@ const Models = {
   [UserModelName]: UserModel,
   [DriverModelName]: DriverModel
 };
+type CollectionsEnum = keyof typeof Models;
 
-
-type CollectionsEnum = keyof typeof Models
-
-export {
-    Models
-};
-
+export { Models };
 export type { CollectionsEnum };
 

@@ -18,7 +18,12 @@ export const getMetrics = api<GetMetricsDTO, GetMetricsResponse>(
     }    
 );
 
-export const createUser = api<CreateUserDTO, CreateUserResponse>(
-    { expose: true, method: 'POST', path: '/dashboard/create-user', auth: true },
-    async ({ body }) => (await service.createUser(body))
+export const createUserAdmin = api<CreateUserDTO, CreateUserResponse>(
+    { expose: true, method: 'POST', path: '/dashboard/create-user-backoffice', auth: true },
+    async ({ body }) => (await service.createUserAdmin(body))
+);
+
+export const createUserDriver = api<CreateUserDTO, CreateUserResponse>( // TODO
+    { expose: true, method: 'POST', path: '/dashboard/create-driver', auth: true },
+    async ({ body }) => (await service.createUserDriver(body))
 );

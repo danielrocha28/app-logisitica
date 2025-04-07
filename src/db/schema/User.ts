@@ -1,5 +1,15 @@
 import { Schema, model } from 'mongoose';
 import bcrypt from 'bcrypt';
+import { UserRolesEnum } from '@/interfaces/user.interface';
+
+export interface User {
+  id: string,
+  name: string,
+  email: string,
+  avatar?: string,
+  password: string,
+  role: UserRolesEnum
+}
 
 const schema = new Schema({
   name: { type: String, required: true },

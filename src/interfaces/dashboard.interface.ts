@@ -1,3 +1,4 @@
+import { User } from "@/db/schema/User"
 import { IsEmail, MinLen } from "encore.dev/validate"
 
 export interface GetMetricsDTO {
@@ -15,5 +16,6 @@ export interface CreateUserDTO {
 }
 
 export interface CreateUserResponse {
-  message: string
+  message: string,
+  user: Omit<User, 'password'>
 }

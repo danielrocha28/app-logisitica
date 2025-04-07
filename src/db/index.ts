@@ -4,7 +4,6 @@ import { Models, type CollectionsEnum } from './schema/index';
 const mongoURI = process.env.MONGO_URI;
 if (!mongoURI) {
   throw new Error('variable mongoURI not found');
-  process.exit(1);
 }
 
 class MongoClient {
