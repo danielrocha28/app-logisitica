@@ -6,7 +6,7 @@
   "license": "MPL-2.0",
   "type": "module",
   "scripts": {
-    "test": "encore exec -- bun test",
+    "test": "env $(cat .env) encore exec -- bun test",
     "dev": "env $(cat .env) encore run"
   },
   "devDependencies": {
