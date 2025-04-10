@@ -1,4 +1,4 @@
-import { MongoClient, type MongoClientWithModels } from '@/db';
+import { MongoClient } from '@/db';
 import { Models } from '@/db/schema';
 import sinon, { SinonStub } from 'sinon';
 import { Model } from 'mongoose';
@@ -8,7 +8,7 @@ type MongooseMethods = {
 };
 
 type ModelStub = MongooseMethods & {
-  [method: string]: SinonStub;
+  [K in keyof Model<any>]: SinonStub;
 };
 
 class MongoClientStub extends MongoClient {
@@ -16,7 +16,6 @@ class MongoClientStub extends MongoClient {
     super(mongoURI);
     this.MONGO_URI = mongoURI;
     this.isConnected = true;
-
   
     Object.keys(Models).forEach((modelName) => {
       // @ts-ignore: atribuição dinâmica de propriedades
@@ -26,18 +25,12 @@ class MongoClientStub extends MongoClient {
 
 
   private createModelStub(modelName: string): ModelStub {
-    const modelStub: ModelStub = {};
-
-  
+    const modelStub: ModelStub = {} as ModelStub;  
     const mongooseModel = Models[modelName as keyof typeof Models] as Model<any>;
 
-  
     if (mongooseModel && mongooseModel.prototype) {
-    
-      Object.getOwnPropertyNames(Object.getPrototypeOf(mongooseModel)).forEach((method) => {
-        if (typeof (mongooseModel as any)[method] === 'function') {
-          modelStub[method] = sinon.stub();
-        }
+      Object.getOwnPropertyNames(Object.getPrototypeOf(mongooseModel)).forEach((method) => { 
+        modelStub[method] = sinon.stub();
       });
     }
 
