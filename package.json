@@ -25,7 +25,8 @@
     "mongodb": "^6.15.0",
     "mongodb-memory-server": "^10.1.4",
     "mongoose": "^8.13.2",
-    "sinon": "^20.0.0"
+    "sinon": "^20.0.0",
+    "tmlogistica-core-rs": "git+ssh://git@github.com/atlas-tech-solution/tmlogistica-core-rs.git"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "^4.13.0"
