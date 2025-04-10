@@ -9,4 +9,3 @@ type CollectionsEnum = keyof typeof Models;
 
 export { Models };
 export type { CollectionsEnum };
-

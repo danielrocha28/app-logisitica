@@ -1,13 +1,14 @@
 import mongoose from 'mongoose';
 import { Models, type CollectionsEnum } from './schema/index';
+import { MongoClientWithModelsStub } from '@/stubs/db.stub';
 
 const mongoURI = process.env.MONGO_URI;
 if (!mongoURI) {
   throw new Error('variable mongoURI not found');
 }
 
-class MongoClient {
-  private MONGO_URI: string;
+export class MongoClient {
+  public MONGO_URI: string;
   public isConnected: boolean;
 
   constructor(mongoURI: string) {
@@ -43,3 +44,5 @@ export type MongoClientWithModels = MongoClient & {
 };
 
 export const mongodb: MongoClientWithModels = new MongoClient(mongoURI) as MongoClientWithModels;
+
+export type MongoClientDB = MongoClientWithModels | MongoClientWithModelsStub;

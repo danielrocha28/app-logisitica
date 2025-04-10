@@ -1,13 +1,13 @@
-import { MongoClientWithModels } from "@/db";
+import { MongoClientDB } from "@/db";
 import { SignInDTO, SignInResponse } from "@/interfaces/login.interface";
 import { APIError } from "encore.dev/api";
 import bcrypt from 'bcrypt';
 import { generateToken, JWT_EXPIRES_IN } from "@/auth/jwt";
 ;
 export class LoginService {
-    public mongodb: MongoClientWithModels;
+    public mongodb: MongoClientDB;
     
-    constructor(mongodb: MongoClientWithModels) {
+    constructor(mongodb: MongoClientDB) {
         this.mongodb = mongodb;
     }
 
