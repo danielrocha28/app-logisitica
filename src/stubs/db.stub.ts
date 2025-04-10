@@ -8,7 +8,7 @@ type MongooseMethods = {
 };
 
 type ModelStub = MongooseMethods & {
-  [K in keyof Model<any>]: SinonStub;
+  [K in keyof Model<unknown>]: SinonStub;
 };
 
 class MongoClientStub extends MongoClient {

@@ -44,5 +44,4 @@ export type MongoClientWithModels = MongoClient & {
 };
 
 export const mongodb: MongoClientWithModels = new MongoClient(mongoURI) as MongoClientWithModels;
-
-export type MongoClientDB = MongoClientWithModels | MongoClientWithModelsStub;
+export type MongoClientDB = MongoClientWithModels;

@@ -3,6 +3,7 @@ import { mongodb } from '@/stubs/db.stub'; // Correct path to the stub
 import { LoginService } from '@/services/login.service';
 import bcrypt from 'bcrypt';
 import { JWT_EXPIRES_IN } from '@/auth/jwt';
+import { MongoClientDB } from '@/db';
 
 describe('LoginService', () => {
   let service: LoginService;
@@ -16,7 +17,7 @@ describe('LoginService', () => {
   beforeEach(() => {
     // Mock for `User.findOne`
     mongodb.User.findOne.resolves(fakeUser);
-    service = new LoginService(mongodb);
+    service = new LoginService(mongodb as unknown as MongoClientDB);
 
     // Mock bcrypt to verify passwords
     (bcrypt.compare as any) = async () => true;

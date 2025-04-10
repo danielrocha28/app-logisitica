@@ -1,13 +1,13 @@
-import { MongoClientWithModels, mongodb } from "@/db";
+import { MongoClientDB } from "@/db";
 import { User } from "@/db/schema/User";
 import { CreateUserDTO, CreateUserResponse, GetMetricsDTO, GetMetricsResponse } from "@/interfaces/dashboard.interface";
 import { DEFAULT_USER_PASSWORD, UserRolesEnum } from "@/interfaces/user.interface";
 import { APIError } from "encore.dev/api";
 
 export class DashboardService {
-    public mongodb: MongoClientWithModels;
+    public mongodb: MongoClientDB;
     
-    constructor(mongodb: MongoClientWithModels) {
+    constructor(mongodb: MongoClientDB) {
         this.mongodb = mongodb;
     }
 
@@ -31,12 +31,12 @@ export class DashboardService {
 
     async createUserAdmin(payload: CreateUserDTO['body']): Promise<CreateUserResponse> {
         const user = await this.createUser({ ...payload, role: UserRolesEnum.ADMIN });
-        return { message: 'new user has been created', user  };
+        return { message: 'New user has been created.', user  };
     }
 
     async createUserDriver(payload: CreateUserDTO['body']): Promise<CreateUserResponse> {
         const user = await this.createUser({ ...payload, role: UserRolesEnum.DRIVER});
         this.mongodb.Driver.insertOne({ userID: user.id }); // TODO: added other information about the driver: status, telephone number
-        return { message: 'new driver has been created', user  };
+        return { message: 'New driver has been created.', user  };
     }
 }
