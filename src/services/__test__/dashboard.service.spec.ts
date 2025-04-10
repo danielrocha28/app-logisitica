@@ -1,19 +1,11 @@
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'bun:test';
 import { DashboardService } from '@/services/dashboard.service';
-import { mongodb_memory_server } from '@/stubs/db.stub';
-import { MongoClientDB } from '@/db';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { mongodb_memory_server as mongodb } from '@/stubs/db.stub';
 
 describe('DashboardService', () => {
   let service: DashboardService;
 
-  let mongoserver: MongoMemoryServer;
-  let mongodb: MongoClientDB;
-
   beforeAll(async () => {
-    mongoserver = await MongoMemoryServer.create();
-    const mongoUri = mongoserver.getUri();
-    mongodb = mongodb_memory_server(mongoUri);
     await mongodb.connect();
   });
   

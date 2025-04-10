@@ -16,7 +16,7 @@ const schema = new Schema({
   email: { type: String, required: true },
   avatar: String,
   password: { type: String, required: true },
-  role: { type: String, required: true }
+  role: { type: String, enum: Object.values(UserRolesEnum), required: true }
 });
 
 schema.pre("save", async function (next) {

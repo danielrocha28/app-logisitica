@@ -2,6 +2,7 @@ import { MongoClient, MongoClientWithModels } from '@/db';
 import { Models } from '@/db/schema';
 import sinon, { SinonStub } from 'sinon';
 import { Model } from 'mongoose';
+import { MongoMemoryServer } from 'mongodb-memory-server';
 
 type MongooseMethods = {
   [method: string]: SinonStub;
@@ -44,5 +45,4 @@ export type MongoClientWithModelsStub = MongoClientStub & {
 };
 
 export const mongodb: MongoClientWithModelsStub = new MongoClientStub('mongodb://fake@fake') as MongoClientWithModelsStub;
-
-export const mongodb_memory_server: (uri: string) => MongoClientWithModels = (uri) => new MongoClient(uri) as MongoClientWithModels;
+export const mongodb_memory_server : MongoClientWithModels = new MongoClient((await MongoMemoryServer.create()).getUri()) as MongoClientWithModels;

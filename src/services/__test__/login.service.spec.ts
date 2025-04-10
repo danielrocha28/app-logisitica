@@ -1,29 +1,25 @@
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'bun:test';
-import { mongodb_memory_server } from '@/stubs/db.stub'; // Correct path to the stub
+import { mongodb_memory_server as mongodb } from '@/stubs/db.stub'; // Correct path to the stub
 import { LoginService } from '@/services/login.service';
 import bcrypt from 'bcrypt';
 import { JWT_EXPIRES_IN } from '@/auth/jwt';
-import { MongoClientDB } from '@/db';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { UserRolesEnum } from '@/interfaces/user.interface';
 
 describe('LoginService', () => {
   let service: LoginService;
 
-  let mongoserver: MongoMemoryServer;
-  let mongodb: MongoClientDB;
+  const admin = {
+    email: 'admin@tmlogistica.com',
+    password: 'test123',
+  };
 
   beforeAll(async () => {
-    mongoserver = await MongoMemoryServer.create();
-    const mongoUri = mongoserver.getUri();
-    
-    mongodb = mongodb_memory_server(mongoUri);
     await mongodb.connect();
-    
+
+    // seed data
     await mongodb.User.create({
-      name: 'admin',
-      email: 'admin@tmlogistica.com',
-      password: 'admin123',
+      ...admin,
+      name: 'test',
       role: UserRolesEnum.ADMIN
     });
   });
@@ -32,14 +28,9 @@ describe('LoginService', () => {
     await mongodb.disconnect();
   });
 
-  const admin = {
-    email: 'admin@tmlogistica.com',
-    password: 'admin123',
-  };
-
   beforeEach(() => {
-    service = new LoginService(mongodb as unknown as MongoClientDB);
-    (bcrypt.compare as any) = async () => true;
+    service = new LoginService(mongodb);
+    (bcrypt.compare as any) = async () => true; // Correct password
   });
 
   it('should log in with valid credentials', async () => {
