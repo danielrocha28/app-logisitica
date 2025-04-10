@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { Models, type CollectionsEnum } from './schema/index';
-import { MongoClientWithModelsStub } from '@/stubs/db.stub';
+import { info } from 'encore.dev/log';
 
 const mongoURI = process.env.MONGO_URI;
 if (!mongoURI) {
@@ -24,13 +24,13 @@ export class MongoClient {
   async connect() {
     await mongoose.connect(this.MONGO_URI);
     this.isConnected = true;
-    console.log('MongoDB connected');
+    info('MongoDB connected');
   }
 
   async disconnect() {
     await mongoose.disconnect();
     this.isConnected = false;
-    console.log('MongoDB disconnected');
+    info('MongoDB disconnected');
   }
 
   getCollection(collectionName: CollectionsEnum) {
