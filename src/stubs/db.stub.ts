@@ -1,4 +1,4 @@
-import { MongoClient } from '@/db';
+import { MongoClient, MongoClientWithModels } from '@/db';
 import { Models } from '@/db/schema';
 import sinon, { SinonStub } from 'sinon';
 import { Model } from 'mongoose';
@@ -44,3 +44,5 @@ export type MongoClientWithModelsStub = MongoClientStub & {
 };
 
 export const mongodb: MongoClientWithModelsStub = new MongoClientStub('mongodb://fake@fake') as MongoClientWithModelsStub;
+
+export const mongodb_memory_server: (uri: string) => MongoClientWithModels = (uri) => new MongoClient(uri) as MongoClientWithModels;

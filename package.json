@@ -23,6 +23,7 @@
     "encore.dev": "^1.46.17",
     "jsonwebtoken": "^9.0.2",
     "mongodb": "^6.15.0",
+    "mongodb-memory-server": "^10.1.4",
     "mongoose": "^8.13.2",
     "sinon": "^20.0.0"
   },

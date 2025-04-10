@@ -1,32 +1,51 @@
-import { describe, it, expect, beforeEach } from 'bun:test';
-import { mongodb } from '@/stubs/db.stub'; // Correct path to the stub
+import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'bun:test';
+import { mongodb_memory_server } from '@/stubs/db.stub'; // Correct path to the stub
 import { LoginService } from '@/services/login.service';
 import bcrypt from 'bcrypt';
 import { JWT_EXPIRES_IN } from '@/auth/jwt';
 import { MongoClientDB } from '@/db';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+import { UserRolesEnum } from '@/interfaces/user.interface';
 
 describe('LoginService', () => {
   let service: LoginService;
 
-  const fakeUser = {
-    _id: 'user123',
-    email: 'test@example.com',
-    password: 'hashedPassword',
+  let mongoserver: MongoMemoryServer;
+  let mongodb: MongoClientDB;
+
+  beforeAll(async () => {
+    mongoserver = await MongoMemoryServer.create();
+    const mongoUri = mongoserver.getUri();
+    
+    mongodb = mongodb_memory_server(mongoUri);
+    await mongodb.connect();
+    
+    await mongodb.User.create({
+      name: 'admin',
+      email: 'admin@tmlogistica.com',
+      password: 'admin123',
+      role: UserRolesEnum.ADMIN
+    });
+  });
+  
+  afterAll(async () => {
+    await mongodb.disconnect();
+  });
+
+  const admin = {
+    email: 'admin@tmlogistica.com',
+    password: 'admin123',
   };
 
   beforeEach(() => {
-    // Mock for `User.findOne`
-    mongodb.User.findOne.resolves(fakeUser);
     service = new LoginService(mongodb as unknown as MongoClientDB);
-
-    // Mock bcrypt to verify passwords
     (bcrypt.compare as any) = async () => true;
   });
 
   it('should log in with valid credentials', async () => {
     const result = await service.signIn({
-      email: fakeUser.email,
-      password: 'anyPassword',
+      email: admin.email,
+      password: admin.password,
     });
 
     expect(result.jwt).not.toBeEmpty();
@@ -34,8 +53,6 @@ describe('LoginService', () => {
   });
 
   it('should throw an error if the user is not found', async () => {
-    mongodb.User.findOne.resolves(null);
-
     expect(
       service.signIn({ email: 'notfound@example.com', password: '123' })
     ).rejects.toThrow('Email or password invalid.');
@@ -46,7 +63,7 @@ describe('LoginService', () => {
 
     expect(
       service.signIn({
-        email: fakeUser.email,
+        email: admin.email,
         password: 'wrongPassword',
       })
     ).rejects.toThrow('Email or password invalid.');

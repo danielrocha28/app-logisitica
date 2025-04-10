@@ -1,21 +1,28 @@
-import { describe, it, expect, beforeEach } from 'bun:test';
+import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'bun:test';
 import { DashboardService } from '@/services/dashboard.service';
-import { mongodb } from '@/stubs/db.stub';
-import { UserRolesEnum } from '@/interfaces/user.interface';
+import { mongodb_memory_server } from '@/stubs/db.stub';
 import { MongoClientDB } from '@/db';
+import { MongoMemoryServer } from 'mongodb-memory-server';
 
 describe('DashboardService', () => {
   let service: DashboardService;
 
-  const fakeUser = {
-    id: 'user123',
-    email: 'test@example.com',
-    name: 'Test User',
-    role: UserRolesEnum.ADMIN,
-  };
+  let mongoserver: MongoMemoryServer;
+  let mongodb: MongoClientDB;
+
+  beforeAll(async () => {
+    mongoserver = await MongoMemoryServer.create();
+    const mongoUri = mongoserver.getUri();
+    mongodb = mongodb_memory_server(mongoUri);
+    await mongodb.connect();
+  });
+  
+  afterAll(async () => {
+    await mongodb.disconnect();
+  });
 
   beforeEach(() => {
-    service = new DashboardService(mongodb as unknown as MongoClientDB);
+    service = new DashboardService(mongodb);
   });
 
   it('should create a new admin user', async () => {
@@ -24,21 +31,10 @@ describe('DashboardService', () => {
       name: 'New Admin User',
     };
 
-    mongodb.User.findOne.resolves(null);
-
-    const insertOneStub = mongodb.User.insertOne.resolves({
-      id: 'user123',
-      email: createUserDTO.email,
-      name: createUserDTO.name,
-      role: UserRolesEnum.ADMIN,
-    });
-
     const result = await service.createUserAdmin(createUserDTO);
 
     expect(result.message).toBe('New user has been created.');
     expect(result.user).toEqual(expect.objectContaining(createUserDTO));
-
-    expect(insertOneStub.calledOnce).toBeTruthy();
   });
 
   it('should throw an error if the email already exists (createUserAdmin)', async () => {
@@ -46,8 +42,6 @@ describe('DashboardService', () => {
       email: 'newadmin@example.com',
       name: 'New Admin User',
     };
-
-    mongodb.User.findOne.resolves(fakeUser);
 
     expect(service.createUserAdmin(createUserDTO)).rejects.toThrow(
       'Email is already registered.'
@@ -59,22 +53,11 @@ describe('DashboardService', () => {
       email: 'newdriver@example.com',
       name: 'New Driver User',
     };
-
-    mongodb.User.findOne.resolves(null);
-    mongodb.User.insertOne.resolves({
-      id: 'driver123',
-      email: createUserDTO.email,
-      name: createUserDTO.name,
-      role: UserRolesEnum.DRIVER,
-    });
-
-    const insertDriverStub = mongodb.Driver.insertOne.resolves({ userID: 'driver123' });
     const result = await service.createUserDriver(createUserDTO);
 
     expect(result.message).toBe('New driver has been created.');
     expect(result.user).toEqual(expect.objectContaining(createUserDTO));
 
-    expect(insertDriverStub.calledOnce).toBeTruthy();
   });
 
   it('should throw an error if the email already exists (createUserDriver)', async () => {
@@ -82,8 +65,6 @@ describe('DashboardService', () => {
       email: 'newdriver@example.com',
       name: 'New Driver User',
     };
-
-    mongodb.User.findOne.resolves(fakeUser);
 
     expect(service.createUserDriver(createUserDTO)).rejects.toThrow(
       'Email is already registered.'
