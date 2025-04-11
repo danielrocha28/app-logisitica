@@ -1,6 +1,6 @@
 import { api } from 'encore.dev/api';
 import { SignInDTO, SignInResponse } from '@/interfaces/login.interface';
-import { mongodb } from '@/db';
+import { mongodb } from '@/infra/db';
 import { LoginService } from '@/services/login.service';
 
 if (!mongodb.isConnected) { await mongodb.connect(); }

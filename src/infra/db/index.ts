@@ -4,7 +4,7 @@ import { info } from 'encore.dev/log';
 
 const mongoURI = process.env.MONGO_URI;
 if (!mongoURI) {
-  throw new Error('variable mongoURI not found');
+  throw new Error('variable REDIS_URI not found');
 }
 
 export class MongoClient {
@@ -24,13 +24,13 @@ export class MongoClient {
   async connect() {
     await mongoose.connect(this.MONGO_URI);
     this.isConnected = true;
-    info('MongoDB connected');
+    info('MongoDB is connected.');
   }
 
   async disconnect() {
     await mongoose.disconnect();
     this.isConnected = false;
-    info('MongoDB disconnected');
+    info('MongoDB is disconnected.');
   }
 
   getCollection(collectionName: CollectionsEnum) {

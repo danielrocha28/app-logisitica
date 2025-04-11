@@ -1,4 +1,4 @@
-import { User } from "@/db/schema/User"
+import { User } from "@/infra/db/schema/User"
 import { IsEmail, MinLen } from "encore.dev/validate"
 
 export interface GetMetricsDTO {

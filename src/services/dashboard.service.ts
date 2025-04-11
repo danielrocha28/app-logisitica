@@ -1,5 +1,5 @@
-import { MongoClientDB } from "@/db";
-import { User } from "@/db/schema/User";
+import { MongoClientDB } from "@/infra/db";
+import { User } from "@/infra/db/schema/User";
 import { CreateUserDTO, CreateUserResponse, GetMetricsDTO, GetMetricsResponse } from "@/interfaces/dashboard.interface";
 import { DEFAULT_USER_PASSWORD, UserRolesEnum } from "@/interfaces/user.interface";
 import { APIError } from "encore.dev/api";

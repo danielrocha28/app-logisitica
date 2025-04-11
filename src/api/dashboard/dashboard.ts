@@ -1,4 +1,4 @@
-import { mongodb } from "@/db";
+import { mongodb } from "@/infra/db";
 import { CreateUserDTO, CreateUserResponse, GetMetricsDTO, GetMetricsResponse } from "@/interfaces/dashboard.interface";
 import { DashboardService } from "@/services/dashboard.service";
 import { api } from "encore.dev/api";

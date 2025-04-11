@@ -25,6 +25,7 @@
     "mongodb": "^6.15.0",
     "mongodb-memory-server": "^10.1.4",
     "mongoose": "^8.13.2",
+    "redis": "^4.7.0",
     "sinon": "^20.0.0",
     "tmlogistica-core-rs": "git+ssh://git@github.com/atlas-tech-solution/tmlogistica-core-rs.git"
   },

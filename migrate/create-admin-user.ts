@@ -1,5 +1,5 @@
 import { UserRolesEnum } from "@/interfaces/user.interface";
-import { mongodb } from "../src/db/index";
+import { mongodb } from "../src/infra/db/index";
 
 if (!mongodb.isConnected) { await mongodb.connect(); } 
 

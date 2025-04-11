@@ -1,5 +1,5 @@
-import { MongoClient, MongoClientWithModels } from '@/db';
-import { Models } from '@/db/schema';
+import { MongoClient, MongoClientWithModels } from '@/infra/db';
+import { Models } from '@/infra/db/schema';
 import sinon, { SinonStub } from 'sinon';
 import { Model } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';

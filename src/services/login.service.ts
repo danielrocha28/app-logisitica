@@ -1,4 +1,4 @@
-import { MongoClientDB } from "@/db";
+import { MongoClientDB } from "@/infra/db";
 import { SignInDTO, SignInResponse } from "@/interfaces/login.interface";
 import { APIError } from "encore.dev/api";
 import bcrypt from 'bcrypt';
