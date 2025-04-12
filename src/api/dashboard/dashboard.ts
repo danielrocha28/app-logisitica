@@ -1,5 +1,5 @@
 import { mongodb } from "@/infra/db";
-import { CreateUserDTO, CreateUserResponse, GetMetricsDTO, GetMetricsResponse } from "@/interfaces/dashboard.interface";
+import { CreateDriverDTO, CreateUserDTO, CreateUserResponse, GetMetricsDTO, GetMetricsResponse } from "@/interfaces/dashboard.interface";
 import { DashboardService } from "@/services/dashboard.service";
 import { api } from "encore.dev/api";
 import { info } from "encore.dev/log";
@@ -23,7 +23,7 @@ export const createUserAdmin = api<CreateUserDTO, CreateUserResponse>(
     async ({ body }) => (await service.createUserAdmin(body))
 );
 
-export const createUserDriver = api<CreateUserDTO, CreateUserResponse>( // TODO
+export const createUserDriver = api<CreateDriverDTO, CreateUserResponse>( // TODO
     { expose: true, method: 'POST', path: '/dashboard/create-driver', auth: true },
     async ({ body }) => (await service.createUserDriver(body))
 );

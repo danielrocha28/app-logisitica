@@ -3,7 +3,7 @@ import { mongodb_memory_server as mongodb } from '@/stubs/db.stub'; // Correct p
 import { LoginService } from '@/services/login.service';
 import bcrypt from 'bcrypt';
 import { JWT_EXPIRES_IN } from '@/auth/jwt';
-import { UserRolesEnum } from '@/interfaces/user.interface';
+import { UserRolesEnum } from '@/interfaces/user-model.interface';
 
 describe('LoginService', () => {
   let service: LoginService;

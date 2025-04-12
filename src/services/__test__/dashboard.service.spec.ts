@@ -44,11 +44,12 @@ describe('DashboardService', () => {
     const createUserDTO = {
       email: 'newdriver@example.com',
       name: 'New Driver User',
+      phone: '+551199999999'
     };
     const result = await service.createUserDriver(createUserDTO);
 
     expect(result.message).toBe('New driver has been created.');
-    expect(result.user).toEqual(expect.objectContaining(createUserDTO));
+    expect(result.user).toEqual(expect.objectContaining({ email: createUserDTO.email, name: createUserDTO.name }));
 
   });
 
@@ -56,6 +57,7 @@ describe('DashboardService', () => {
     const createUserDTO = {
       email: 'newdriver@example.com',
       name: 'New Driver User',
+      phone: '+551199999999'
     };
 
     expect(service.createUserDriver(createUserDTO)).rejects.toThrow(

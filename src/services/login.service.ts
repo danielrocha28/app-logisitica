@@ -5,11 +5,7 @@ import bcrypt from 'bcrypt';
 import { generateToken, JWT_EXPIRES_IN } from "@/auth/jwt";
 ;
 export class LoginService {
-    public mongodb: MongoClientDB;
-    
-    constructor(mongodb: MongoClientDB) {
-        this.mongodb = mongodb;
-    }
+    constructor(private mongodb: MongoClientDB) {}
 
     async signIn(payload: SignInDTO['body']): Promise<SignInResponse> {
         const { email, password } = payload;
@@ -20,7 +16,7 @@ export class LoginService {
         const validPassword = await bcrypt.compare(password, user.password);
         if (!validPassword) throw APIError.unauthenticated('Email or password invalid.');
         
-        const jwtObject = generateToken({ userID: user._id.toString() })
+        const jwtObject = generateToken({ userID: user.id })
         return { expires_in: JWT_EXPIRES_IN, jwt: jwtObject };
     }
 }

@@ -1,7 +1,7 @@
 import { redis } from "@/infra/cache";
 import { mongodb } from "@/infra/db";
 import { User } from "@/infra/db/schema/User";
-import { UserRolesEnum } from "@/interfaces/user.interface";
+import { UserRolesEnum } from "@/interfaces/user-model.interface";
 import { APIError, middleware } from "encore.dev/api";
 import * as auth from "~encore/auth";
 
