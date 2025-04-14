@@ -1,7 +1,8 @@
 import { Document, Schema, model } from 'mongoose';
 import bcrypt from 'bcrypt';
 import { UserRolesEnum } from '@/interfaces/user-model.interface';
-import { toPersistedObject } from '@/utils/mongo.utils';
+
+import { toPersistedObject, type IModelSetters } from '@/utils/mongo.utils';
 
 export interface User {
   id: string;
@@ -12,9 +13,7 @@ export interface User {
   role: UserRolesEnum
 }
 
-export interface UserSchema extends Omit<User, 'id'>, Document {
-  toPersistedObject(): User;
-}
+export interface UserSchema extends Omit<User, 'id'>, Document, IModelSetters<User> {};
 
 const schema = new Schema({
   name: { type: String, required: true },
@@ -36,7 +35,8 @@ schema.pre("save", async function (next) {
     }
 });
 
-schema.methods.toPersistedObject = function(this: UserSchema) { return toPersistedObject(this); }
+
+schema.methods.toPersistedObject = toPersistedObject;
 
 export const MODEL_NAME = 'User';
 export const UserModel = model<UserSchema>(MODEL_NAME, schema);

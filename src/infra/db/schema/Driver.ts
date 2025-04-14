@@ -1,7 +1,8 @@
-import { Document, Schema, Types, model } from 'mongoose';
+import { Document, Schema, model } from 'mongoose';
 import { DriverStatusEnum } from '@/interfaces/driver-model.interface';
+import { toPersistedObject, type IModelSetters } from '@/utils/mongo.utils';
 import { UserSchema } from './User';
-import { toPersistedObject } from '@/utils/mongo.utils';
+
 
 export interface Driver {
   id: string;
@@ -10,10 +11,9 @@ export interface Driver {
   status: DriverStatusEnum;
 }
 
-export interface DriverSchema extends Omit<Driver, 'id'>, Document {
-  toPersistedObject(): Driver;
-  user?: UserSchema;
-}
+export interface DriverSchema extends Omit<Driver, 'id'>, Document, IModelSetters<Driver> {
+  user?: UserSchema
+};
 
 const statusEnumValues = Object.values(DriverStatusEnum); 
 
@@ -34,7 +34,7 @@ schema.virtual('user', {
   justOne: true
 });
 
-schema.methods.toPersistedObject = function(this: DriverSchema) { return toPersistedObject(this); }
+schema.methods.toPersistedObject = toPersistedObject;
 
 export const MODEL_NAME = 'Driver';
 export const DriverModel = model<DriverSchema>(MODEL_NAME, schema);

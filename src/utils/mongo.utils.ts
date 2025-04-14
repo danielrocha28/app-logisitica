@@ -1,7 +1,8 @@
 import { Document, Types } from "mongoose";
 
-export function toPersistedObject(self: Document) {
-  const { _id, ...obj } = self.toObject({
+
+export function toPersistedObject(this: Document) {
+  const { _id, ...obj } = this.toObject({
     virtuals: false,
     getters: false,
     versionKey: false,
@@ -19,4 +20,8 @@ export function toPersistedObject(self: Document) {
     id: _id,
     ...obj
   }
+}
+
+export interface IModelSetters<T> {
+  toPersistedObject(): T;
 }
