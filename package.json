@@ -7,7 +7,8 @@
   "type": "module",
   "scripts": {
     "test": "env $(cat .env) encore exec -- bun test",
-    "dev": "env $(cat .env) encore run"
+    "dev": "env $(cat .env) encore run",
+    "bin:rust_lib_up": "sh bin/update-lib-rs.sh"
   },
   "devDependencies": {
     "@types/bcrypt": "^5.0.2",
