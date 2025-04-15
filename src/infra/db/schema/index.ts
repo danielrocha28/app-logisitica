@@ -1,9 +1,13 @@
 import { MODEL_NAME as UserModelName, UserModel } from "./User";
 import { MODEL_NAME as DriverModelName, DriverModel } from "./Driver";
+import { MODEL_NAME as DriverRouteName, DriverRouteModel } from "./DriverRoute";
+import { MODEL_NAME as RouteName, RouteModel } from "./Route" 
 
 const Models = {
   [UserModelName]: UserModel,
-  [DriverModelName]: DriverModel
+  [DriverModelName]: DriverModel,
+  [DriverRouteName]: DriverRouteModel,
+  [RouteName]: RouteModel
 };
 type CollectionsEnum = keyof typeof Models;
 

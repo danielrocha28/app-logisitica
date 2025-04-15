@@ -6,11 +6,8 @@ import { DEFAULT_USER_PASSWORD, UserRolesEnum } from "@/interfaces/user-model.in
 import { APIError } from "encore.dev/api";
 
 export class DashboardService {
-  public mongodb: MongoClientDB;
 
-  constructor(mongodb: MongoClientDB) {
-    this.mongodb = mongodb;
-  }
+  constructor(private mongodb: MongoClientDB) {}
 
   async getMetrics(payload: GetMetricsDTO, userID: string): Promise<GetMetricsResponse> {
     return { routes: [] };
