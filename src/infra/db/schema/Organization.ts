@@ -1,6 +1,6 @@
-import { Document, Schema, model, Types } from 'mongoose';
+import { Document, Schema, model } from 'mongoose';
 import { toPersistedObject, type IModelSetters } from '@/utils/mongo.utils';
-import { AreaSchema } from './Area';
+import { AreaModel, AreaSchema } from './Area';
 
 export interface Organization {
   id: string;
@@ -19,7 +19,7 @@ export interface OrganizationSchema extends Omit<Organization, 'id'>, Document, 
 const schema = new Schema({
   name: { type: String, required: true, trim: true },
 
-  areaID: { type: Types.ObjectId, ref: 'Area', required: false },
+  areaID: { type: Schema.Types.ObjectId, ref: 'Area', required: false },
 
   location: {
     type: { type: String, enum: ['Point'], required: true },
@@ -38,6 +38,21 @@ const schema = new Schema({
 
 schema.index({ location: '2dsphere' });
 schema.methods.toPersistedObject = toPersistedObject;
+
+schema.pre('save', async function (next) {
+  if (this.isModified('location.coordinates') || this.isNew) {
+    const point = this.location!;
+    const area = await AreaModel.findOne({
+      geometry: {
+        $geoIntersects: {
+          $geometry: point
+        }
+      }
+    });
+    if (area) { this.areaID = area.id; }
+  }
+  next();
+});
 
 export const MODEL_NAME = 'Organization';
 export const OrganizationModel = model<OrganizationSchema>(MODEL_NAME, schema);
