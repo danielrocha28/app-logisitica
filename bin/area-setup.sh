@@ -1,0 +1,1 @@
+encore exec -- bun migrate/area/initial-areas.ts
