@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeAll, afterAll } from 'bun:test';
 import { mongodb_memory_server as mongodb } from '@/stubs/db.stub';
-import { DriverRouteService } from '@/services/driver-route.service';
+import { RideService } from '@/services/ride.service';
 import { UserRolesEnum } from '@/interfaces/user-model.interface';
 import { DriverStatusEnum } from '@/interfaces/driver-model.interface';
-import { DriverRouteEnum } from '@/interfaces/driver-route-model.interface';
+import { RideEnum } from '@/interfaces/ride-model.interface';
 
-describe('DriverRouteService', () => {
-  let service: DriverRouteService;
+describe('RideService', () => {
+  let service: RideService;
 
   let driver: any;
   let route: any;
@@ -31,16 +31,16 @@ describe('DriverRouteService', () => {
       shipment: 'SHIP001'
     });
 
-    service = new DriverRouteService(mongodb);
+    service = new RideService(mongodb);
   });
 
   afterAll(async () => {
     await mongodb.disconnect();
   });
 
-  it('should assign a route to a driver without any in-progress route', async () => {
+  it('should assign a route to a Ride without any in-progress route', async () => {
 
-    const result = await service.assignRouteToDriver({
+    const result = await service.assignRouteToRide({
       driverID: driver.id,
       routeID: route.id,
     });
@@ -48,36 +48,36 @@ describe('DriverRouteService', () => {
     expect(result).toBeDefined();
     expect(result.driverID).toBe(driver.id);
     expect(result.routeID).toBe(route.id);
-    expect(result.status).toBe(DriverRouteEnum.IN_PROGRESS);
+    expect(result.status).toBe(RideEnum.IN_PROGRESS);
   });
 
-  it('should throw if driver already has an in-progress route', async () => {
+  it('should throw if Ride already has an in-progress route', async () => {
     const newRoute = await mongodb.Route.create({ shipment: 'NEW_SHIP_123' });
 
-    const promise = service.assignRouteToDriver({
+    const promise = service.assignRouteToRide({
       driverID: driver.id,
       routeID: newRoute.id,
     });
 
-    expect(promise).rejects.toThrow('Driver already has a route in progress');
+    expect(promise).rejects.toThrow('Ride already has a route in progress');
   });
 
-  it('should throw if a route is already assigned to another driver', async () => {
+  it('should throw if a route is already assigned to another Ride', async () => {
 
     const sharedRoute = await mongodb.Route.create({
       shipment: 'SAME_ROUTE_001'
     });
 
-    await service.assignRouteToDriver({
+    await service.assignRouteToRide({
       driverID: '5e374761432ecb0107c506ea',
       routeID: sharedRoute.id
     });
 
-    const promise = service.assignRouteToDriver({
+    const promise = service.assignRouteToRide({
       driverID: '5e374761432ecb0107c506eb',
       routeID: sharedRoute.id
     });
 
-    expect(promise).rejects.toThrow('Route is already assigned to another driver.');
+    expect(promise).rejects.toThrow('Route is already assigned to another Ride.');
   });
 });

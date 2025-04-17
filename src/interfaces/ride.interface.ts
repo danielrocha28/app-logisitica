@@ -1,10 +1,10 @@
-export interface AssignRouteToDriverDTO {
+export interface AssignRideDTO {
     body: {
     driverID:     String;
     routeID:      String;
 }}
 
-export interface CreateDriverRouteResponse {
+export interface CreateRideResponse {
   id:          string;
   driverID:    string;
   routeID:     string;
