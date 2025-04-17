@@ -40,17 +40,13 @@ schema.index({ location: '2dsphere' });
 schema.methods.toPersistedObject = toPersistedObject;
 
 schema.pre('save', async function (next) {
-  if (this.isModified('location.coordinates') || this.isNew) {
-    const point = this.location!;
-    const area = await AreaModel.findOne({
-      geometry: {
-        $geoIntersects: {
-          $geometry: point
-        }
-      }
-    });
-    if (area) { this.areaID = area.id; }
-  }
+  if (!(this.isNew || this.isModified('location.coordinates'))) { return next(); }
+  const point = this.location!;
+  const area = await AreaModel.findOne({ geometry: { $geoIntersects: { $geometry: point } } });
+
+  if (area && (!this.areaID || this.areaID.toString() !== area.id)) { this.areaID = area.id; }
+  else if (!area && this.areaID) { this.areaID = undefined; }
+
   next();
 });
 
