@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'bun:test';
-import { mongodb_memory_server as mongodb } from '@/stubs/db.stub'; // Correct path to the stub
+import { mongodb_memory_server as mongodb } from '@/stubs/db.stub';
 import { LoginService } from '@/services/login.service';
 import bcrypt from 'bcrypt';
 import { JWT_EXPIRES_IN } from '@/auth/jwt';

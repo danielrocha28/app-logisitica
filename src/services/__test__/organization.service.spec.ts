@@ -20,7 +20,6 @@ describe('OrganizationService', () => {
   it('should throw an error when coordinates array is invalid', async () => {
     const payload = {
       name: 'Invalid Org',
-     //force invalid array if unknown the aplication running bad if pass more than 2 number
       coordinates: [123.45, 67.89, 10.11] as unknown as [number, number],
     };
 

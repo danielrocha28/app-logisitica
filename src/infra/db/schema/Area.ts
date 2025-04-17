@@ -8,7 +8,7 @@ export interface Area {
   abbrev_state: string;
   geometry: {
     type: AreaGeometryTypeEnum,
-    coordinates: [[[number]]]
+    coordinates: [[[number]]] | [[[[number]]]]
   }
 }
 

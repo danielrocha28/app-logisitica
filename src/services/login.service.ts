@@ -3,7 +3,7 @@ import { SignInDTO, SignInResponse } from "@/interfaces/login.interface";
 import { APIError } from "encore.dev/api";
 import bcrypt from 'bcrypt';
 import { generateToken, JWT_EXPIRES_IN } from "@/auth/jwt";
-;
+
 export class LoginService {
     constructor(private mongodb: MongoClientDB) {}
 
