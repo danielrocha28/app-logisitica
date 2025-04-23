@@ -1,7 +1,21 @@
-import { mongodb } from "@/infra/db";
-import { GetDriverDTO, GetDriverResponse, GetDriversByStatusDTO, GetDriversByStatusResponse} from "@/interfaces/driver.interface";
-import { DriverService } from "@/services/driver.service";
+
 import { api } from "encore.dev/api";
+import * as auth from "~encore/auth";
+import { Topic } from "encore.dev/pubsub";
+
+import { mongodb } from "@/infra/db";
+import {
+  UpdateDriverHistoryDTO
+} from "@/interfaces/driver-history.interface";
+import {
+  GetDriverDTO,
+  GetDriverResponse,
+  GetDriversByStatusDTO,
+  UpdateDriverStatusDTO,
+  GetDriversByStatusResponse,
+  UpdateDriverStatusResponse
+} from "@/interfaces/driver.interface";
+import { DriverService } from "@/services/driver.service";
 
 if (!mongodb.isConnected) { await mongodb.connect(); }
 const service = new DriverService(mongodb);
@@ -15,3 +29,21 @@ export const getDriversByStatus = api<GetDriversByStatusDTO, GetDriversByStatusR
   { expose: true, method: "GET", path: "/drivers/:status", auth: true },
   async (params) => (await service.getDriversByStatus(params))
 );
+
+export const updateDriverStatus = api<UpdateDriverStatusDTO, UpdateDriverStatusResponse>(
+  { expose: true, method: "PATCH", path: "/driver/:id/:status", auth: true },
+  async (params) => {
+    const changes = await service.updateStatus(params);
+    const { userID } = auth.getAuthData()!;
+    await DriverHasBeenUpdatedTopic.publish({ driverID: params.id, operatorID: userID, history: changes.history });
+    return { message: `The driver is ${params.status}` };
+  }
+);
+
+
+// Pub/Sub
+
+// when a driver has been updated
+export const DriverHasBeenUpdatedTopic = new Topic<UpdateDriverHistoryDTO>("driver-updated", {
+  deliveryGuarantee: "at-least-once",
+});

@@ -1,5 +1,6 @@
 import { Driver } from "@/infra/db/schema/Driver";
 import { User } from "@/infra/db/schema/User";
+import { DriverStatusEnum } from "./driver-model.interface";
 
 // endpoint /driver/:id
 export interface GetDriverDTO {
@@ -11,7 +12,7 @@ export interface GetDriverResponse {
   user: User;
 }
 
-// endpoint /driver/:status
+// endpoint /drivers/:status
 export interface GetDriversByStatusDTO {
   status: string;
 }
@@ -21,4 +22,14 @@ export interface GetDriversByStatusResponse {
     user: User;
     driver: Driver;
   }>;
+}
+
+// endpoint /driver/:id/:status
+
+export interface UpdateDriverStatusDTO extends GetDriverDTO {
+  status: string
+}
+
+export interface UpdateDriverStatusResponse {
+  message: string
 }

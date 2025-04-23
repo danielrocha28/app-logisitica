@@ -1,9 +1,13 @@
 import { MongoClientDB } from "@/infra/db";
+import { UpdateDriverHistoryDTO } from "@/interfaces/driver-history.interface";
+import { DriverStatusEnum } from "@/interfaces/driver-model.interface";
 import {
   GetDriverDTO,
   GetDriverResponse,
   GetDriversByStatusDTO,
-  GetDriversByStatusResponse
+  GetDriversByStatusResponse,
+  UpdateDriverStatusDTO,
+  UpdateDriverStatusResponse
 } from "@/interfaces/driver.interface";
 import { APIError } from "encore.dev/api";
 
@@ -23,7 +27,6 @@ export class DriverService {
       driver: driverObject,
       user: userObject
     };
-
   }
 
   async getDriversByStatus(payload: GetDriversByStatusDTO): Promise<GetDriversByStatusResponse> {
@@ -40,6 +43,18 @@ export class DriverService {
         };
       })
     };
-
   }
-}
+
+  async updateStatus(payload: UpdateDriverStatusDTO): Promise<Omit<UpdateDriverHistoryDTO, 'operatorID' | 'driverID'>> {
+    const { id, status } = payload;
+    const driver = await this.mongodb.Driver.findById(id);
+
+    const validStatus = Object.values(DriverStatusEnum);
+
+    if (!driver) { throw APIError.notFound('Driver not found.'); }
+    if (!validStatus.includes(status as DriverStatusEnum)) { throw APIError.invalidArgument('The field "status" is not correct.'); }
+
+    await this.mongodb.Driver.updateOne({ _id: id }, { $set: { status } });
+    return { history: { new: { status: (status as DriverStatusEnum) }, old: { status: driver.status } } };
+  }
+};

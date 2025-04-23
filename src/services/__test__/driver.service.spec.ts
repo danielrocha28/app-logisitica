@@ -74,4 +74,17 @@ describe('DriverService', () => {
 
     expect(result.drivers).toEqual([]);
   });
+
+  it('should update the driver status', async () => {
+    const result = await service.updateStatus({ id: driverData.id, status: DriverStatusEnum.ACTIVE });
+    expect(result.history).not.toBeEmptyObject();
+    expect(result.history.new).not.toBeEmptyObject();
+    expect(result.history.old).not.toBeEmptyObject();
+
+    const query = await service.getDriversByStatus({
+      status: DriverStatusEnum.ACTIVE
+    });
+
+    expect(query.drivers).not.toEqual([]);
+  })
 });
