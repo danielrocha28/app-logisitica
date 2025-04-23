@@ -11,7 +11,7 @@ export interface User {
   avatar?: string | null,
   password: string,
   role: UserRolesEnum
-  code?: string | undefined
+  code?: string 
 }
 
 export interface UserSchema extends Omit<User, 'id'>, Document, IModelSetters<User> {};
