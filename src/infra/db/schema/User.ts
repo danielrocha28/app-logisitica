@@ -11,6 +11,7 @@ export interface User {
   avatar?: string | null,
   password: string,
   role: UserRolesEnum
+  code?: string | undefined
 }
 
 export interface UserSchema extends Omit<User, 'id'>, Document, IModelSetters<User> {};
@@ -18,9 +19,10 @@ export interface UserSchema extends Omit<User, 'id'>, Document, IModelSetters<Us
 const schema = new Schema({
   name: { type: String, required: true },
   email: { type: String, required: true },
-  avatar: String,
+  avatar: { type: String, required: false },
   password: { type: String, required: true },
-  role: { type: String, enum: Object.values(UserRolesEnum), required: true }
+  role: { type: String, enum: Object.values(UserRolesEnum), required: true },
+  code: {type: String, required: false}
 });
 
 schema.pre("save", async function (next) {

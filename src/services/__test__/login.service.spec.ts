@@ -16,21 +16,20 @@ describe('LoginService', () => {
   beforeAll(async () => {
     await mongodb.connect();
 
-    // seed data
     await mongodb.User.create({
       ...admin,
       name: 'test',
       role: UserRolesEnum.ADMIN
     });
   });
-  
+
   afterAll(async () => {
     await mongodb.disconnect();
   });
 
   beforeEach(() => {
     service = new LoginService(mongodb);
-    (bcrypt.compare as any) = async () => true; // Correct password
+    (bcrypt.compare as any) = async () => true; // senha correta
   });
 
   it('should log in with valid credentials', async () => {
@@ -58,5 +57,44 @@ describe('LoginService', () => {
         password: 'wrongPassword',
       })
     ).rejects.toThrow('Email or password invalid.');
+  });
+
+  it('should generate a code and associate it with the correct user', async () => {
+    const forgotPayload = { email: admin.email };
+
+    const forgot = await service.forgotPassword(forgotPayload);
+
+    const user = await mongodb.User.findOne({ email: admin.email });
+
+    expect(forgot.message).toBe('A code has been sent to your email address.');
+    expect(user?.code).toBeDefined();
+    expect(user?.email).toBe(admin.email);
+  });
+
+  it('should change the user password and allow login with new password', async () => {
+    const user = await mongodb.User.findOne({ email: admin.email });
+  
+    const newPassword = 'newpass123';
+    const code = user?.code;
+  
+    if (!code) throw new Error('Code not found for user');
+  
+    await service.changePassword({ code, password: newPassword });
+  
+    (bcrypt.compare as any) = async (plain: string, hashed: string) => {
+      return plain === newPassword;
+    };
+  
+    const result = await service.signIn({
+      email: admin.email,
+      password: newPassword,
+    });
+  
+    expect(result.jwt).not.toBeEmpty();
+  });
+  
+  it('should remove the code after changing the password', async () => {
+    const user = await mongodb.User.findOne({ email: admin.email });
+    expect(user?.code).toBeUndefined();
   });
 });
