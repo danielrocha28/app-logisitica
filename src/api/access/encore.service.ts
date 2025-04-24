@@ -1,2 +1,2 @@
 import { Service } from "encore.dev/service";
-export default new Service("login");
+export default new Service("access");

@@ -1,11 +1,24 @@
 import { api } from 'encore.dev/api';
-import { SignInDTO, SignInResponse, ForgotPasswordDTO, ForgotPasswordResponse, ChangePasswordDTO, ChangePasswordResponse } from '@/interfaces/login.interface';
+import {  SignUpDriverDTO, 
+  SignUpDriverResponse, 
+  SignInDTO, 
+  SignInResponse, 
+  ForgotPasswordDTO, 
+  ForgotPasswordResponse, 
+  ChangePasswordDTO, 
+  ChangePasswordResponse 
+} from '@/interfaces/access.interface';
 import { mongodb } from '@/infra/db';
-import { LoginService } from '@/services/login.service';
+import { AccessService } from '@/services/access.service';
 
 if (!mongodb.isConnected) { await mongodb.connect(); }
 
-const service = new LoginService(mongodb);
+const service = new AccessService(mongodb);
+
+export const signUpDriver = api<SignUpDriverDTO, SignUpDriverResponse>(
+  { expose: true, method: 'POST', path: '/register', auth: false },
+  async ({ body }) => (await service.signUpDriver(body))
+);
 
 export const signIn = api<SignInDTO, SignInResponse>(
   { expose: true, method: 'POST', path: '/login', auth: false },

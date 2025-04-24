@@ -1,4 +1,17 @@
-import { IsEmail, MinLen,  } from "encore.dev/validate";
+import { IsEmail, Min, MinLen,  } from "encore.dev/validate";
+
+export interface SignUpDriverDTO {
+  body: {
+    name: string,
+    email: string & IsEmail,
+    password: string & MinLen<6>
+    phone: string & MinLen<10>
+  }
+}
+
+export interface SignUpDriverResponse {
+  message: string
+}
 
 export interface SignInDTO {
   body: {
@@ -28,3 +41,8 @@ export interface ChangePasswordDTO {
 export interface ChangePasswordResponse {
   message: string
 }
+
+export interface ValidateCodeDTO {
+  body: { 
+    code: string; 
+}}

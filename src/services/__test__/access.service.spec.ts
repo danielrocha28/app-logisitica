@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'bun:test';
 import { mongodb_memory_server as mongodb } from '@/stubs/db.stub';
-import { LoginService } from '@/services/login.service';
+import { AccessService } from '@/services/access.service';
 import bcrypt from 'bcrypt';
 import { JWT_EXPIRES_IN } from '@/auth/jwt';
 import { UserRolesEnum } from '@/interfaces/user-model.interface';
 
-describe('LoginService', () => {
-  let service: LoginService;
+describe('AccessService', () => {
+  let service: AccessService;
 
   const admin = {
     email: 'admin@tmlogistica.com',
@@ -28,7 +28,7 @@ describe('LoginService', () => {
   });
 
   beforeEach(() => {
-    service = new LoginService(mongodb);
+    service = new AccessService(mongodb);
     (bcrypt.compare as any) = async () => true; // senha correta
   });
 
@@ -49,7 +49,7 @@ describe('LoginService', () => {
   });
 
   it('should throw an error if the password is incorrect', async () => {
-    (bcrypt.compare as any) = async () => false; // Incorrect password
+    (bcrypt.compare as any) = async () => false; // senha incorreta
 
     expect(
       service.signIn({
@@ -73,28 +73,56 @@ describe('LoginService', () => {
 
   it('should change the user password and allow login with new password', async () => {
     const user = await mongodb.User.findOne({ email: admin.email });
-  
+
     const newPassword = 'newpass123';
     const code = user?.code;
-  
+
     if (!code) throw new Error('Code not found for user');
-  
+
     await service.changePassword({ code, password: newPassword });
-  
+
     (bcrypt.compare as any) = async (plain: string, hashed: string) => {
       return plain === newPassword;
     };
-  
+
     const result = await service.signIn({
       email: admin.email,
       password: newPassword,
     });
-  
+
     expect(result.jwt).not.toBeEmpty();
   });
-  
+
   it('should remove the code after changing the password', async () => {
     const user = await mongodb.User.findOne({ email: admin.email });
     expect(user?.code).toBeUndefined();
+  });
+
+  it('should sign up a new user and store a verification code', async () => {
+    const payload = {
+      name: 'New User',
+      email: 'newuser@example.com',
+      password: 'securePass',
+      phone: '11999999999' 
+    };
+
+    const response = await service.signUpDriver(payload);
+    const createdUser = await mongodb.User.findOne({ email: payload.email });
+
+    expect(response.message).toBe('User has been created. Please verify the code sent to your email.');
+    expect(createdUser).toBeDefined();
+    expect(createdUser?.code).toBeDefined();
+    expect(createdUser?.password).not.toBe(payload.password);
+  });
+
+  it('should throw error when signing up with an existing email', async () => {
+    const payload = {
+      name: 'New User',
+      email: 'newuser@example.com',
+      password: 'securePass',
+      phone: '11999999999' 
+    };
+
+    await expect(service.signUpDriver(payload)).rejects.toThrow('User already exists.');
   });
 });
