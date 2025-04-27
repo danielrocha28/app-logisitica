@@ -1,10 +1,12 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'bun:test';
-import { mongodb_memory_server as mongodb } from '@/stubs/db.stub';
 import { DriverHistoryService } from '@/services/driver-history.service';
 import { UserRolesEnum } from '@/interfaces/user-model.interface';
 import { DriverStatusEnum } from '@/interfaces/driver-model.interface';
 import { Driver } from '@/infra/db/schema/Driver';
 import { User } from '@/infra/db/schema/User';
+import { createMongoMemoryDBInstance } from '@/stubs/db.stub';
+
+const { mongodb } = await createMongoMemoryDBInstance();
 
 describe('DriverHistoryService', () => {
   let service: DriverHistoryService;
@@ -46,6 +48,7 @@ describe('DriverHistoryService', () => {
 
   afterAll(async () => {
     await mongodb.disconnect();
+
   });
 
   beforeEach(() => {

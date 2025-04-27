@@ -1,8 +1,9 @@
 export interface AssignRideDTO {
-    body: {
+  body: {
     driverID:     String;
     routeID:      String;
-}}
+  }
+}
 
 export interface CreateRideResponse {
   id:          string;

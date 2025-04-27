@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeAll, afterAll } from 'bun:test';
-import { mongodb_memory_server as mongodb } from '@/stubs/db.stub';
 import { RideService } from '@/services/ride.service';
 import { UserRolesEnum } from '@/interfaces/user-model.interface';
 import { DriverStatusEnum } from '@/interfaces/driver-model.interface';
 import { RideEnum } from '@/interfaces/ride-model.interface';
+import { createMongoMemoryDBInstance } from '@/stubs/db.stub';
+
+const { mongodb } = await createMongoMemoryDBInstance();
 
 describe('RideService', () => {
   let service: RideService;
@@ -36,6 +38,7 @@ describe('RideService', () => {
 
   afterAll(async () => {
     await mongodb.disconnect();
+
   });
 
   it('should assign a route to a Ride without any in-progress route', async () => {

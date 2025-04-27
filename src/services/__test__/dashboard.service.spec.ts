@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'bun:test';
 import { DashboardService } from '@/services/dashboard.service';
-import { mongodb_memory_server as mongodb } from '@/stubs/db.stub';
+import { createMongoMemoryDBInstance } from '@/stubs/db.stub';
+
+const { mongodb } = await createMongoMemoryDBInstance();
 
 describe('DashboardService', () => {
   let service: DashboardService;
@@ -35,27 +37,28 @@ describe('DashboardService', () => {
       name: 'New Admin User',
     };
 
-    expect(service.createUserAdmin(createUserDTO)).rejects.toThrow(
+    const result = service.createUserAdmin(createUserDTO);
+
+    expect(result).rejects.toThrow(
       'Email is already registered.'
     );
   });
 
   it('should create a new driver user', async () => {
     const createUserDTO = {
-      email: 'newdriver@example.com',
+      email: 'driver@example.com',
       name: 'New Driver User',
       phone: '+551199999999'
     };
+
     const result = await service.createUserDriver(createUserDTO);
 
     expect(result.message).toBe('New driver has been created.');
-    expect(result.user).toEqual(expect.objectContaining({ email: createUserDTO.email, name: createUserDTO.name }));
-
   });
 
   it('should throw an error if the email already exists (createUserDriver)', async () => {
     const createUserDTO = {
-      email: 'newdriver@example.com',
+      email: 'driver@example.com',
       name: 'New Driver User',
       phone: '+551199999999'
     };

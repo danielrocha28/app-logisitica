@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'bun:test';
 import { OrganizationService } from '@/services/organization.service';
-import { mongodb_memory_server as mongodb } from '@/stubs/db.stub';
+import { createMongoMemoryDBInstance } from '@/stubs/db.stub';
+
+const { mongodb } = await createMongoMemoryDBInstance();
 
 describe('OrganizationService', () => {
   let service: OrganizationService;
@@ -11,6 +13,7 @@ describe('OrganizationService', () => {
 
   afterAll(async () => {
     await mongodb.disconnect();
+
   });
 
   beforeEach(() => {

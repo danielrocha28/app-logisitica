@@ -4,7 +4,7 @@ import { info } from 'encore.dev/log';
 
 const mongoURI = process.env.MONGO_URI;
 if (!mongoURI) {
-  throw new Error('variable REDIS_URI not found');
+  throw new Error('variable MONGO_URI not found');
 }
 
 export class MongoClient {

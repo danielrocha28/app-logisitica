@@ -13,18 +13,14 @@ export class RideService {
       driverID,
       status: RideEnum.IN_PROGRESS,
     });
-    if (existingRouteForRide) {
-      throw APIError.failedPrecondition('Ride already has a route in progress');
-    }
+    if (existingRouteForRide) { throw APIError.failedPrecondition('Ride already has a route in progress'); }
 
     const existingRideForRoute = await this.mongodb.Ride.findOne({
       routeID,
       status: RideEnum.IN_PROGRESS,
     });
 
-    if (existingRideForRoute) {
-      throw APIError.failedPrecondition('Route is already assigned to another Ride.');
-    }
+    if (existingRideForRoute) { throw APIError.failedPrecondition('Route is already assigned to another Ride.'); }
 
     const newRide = await this.mongodb.Ride.create({
       driverID,
