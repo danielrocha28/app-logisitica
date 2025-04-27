@@ -8,11 +8,10 @@ import {  SignUpDriverDTO,
   ChangePasswordDTO, 
   ChangePasswordResponse 
 } from '@/interfaces/access.interface';
-import { mongodb } from '@/infra/db';
+import { MongoClientDBInit } from '@/infra/db';
 import { AccessService } from '@/services/access.service';
 
-if (!mongodb.isConnected) { await mongodb.connect(); }
-
+const { mongodb } = await MongoClientDBInit();
 const service = new AccessService(mongodb);
 
 export const signUpDriver = api<SignUpDriverDTO, SignUpDriverResponse>(

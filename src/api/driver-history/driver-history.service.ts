@@ -1,5 +1,5 @@
 import { api } from 'encore.dev/api';
-import { mongodb } from '@/infra/db';
+import { MongoClientDBInit } from '@/infra/db';
 import { DriverHistoryService  } from '@/services/driver-history.service';
 import {
   UpdateDriverHistoryDTO,
@@ -8,7 +8,7 @@ import {
 import { Subscription } from 'encore.dev/pubsub';
 import { DriverHasBeenUpdatedTopic } from '@/api/driver/driver';
 
-if (!mongodb.isConnected) { await mongodb.connect(); }
+const { mongodb } = await MongoClientDBInit();
 const service = new DriverHistoryService(mongodb);
 
 export const updateDriverHistory = api<UpdateDriverHistoryDTO, UpdateDriverHistoryResponse>(

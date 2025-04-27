@@ -1,9 +1,9 @@
-import { mongodb } from "@/infra/db";
+import { MongoClientDBInit } from "@/infra/db";
 import { APIError, middleware } from "encore.dev/api";
 import * as auth from "~encore/auth";
 import { DriverStatusEnum } from "@/interfaces/driver-model.interface"; 
 
-if (!mongodb.isConnected) { await mongodb.connect(); }
+const { mongodb } = await MongoClientDBInit();
 
 export const DriverMiddleware = middleware({ target: { auth: true } }, async (req, next) => {
   const response = await next(req);

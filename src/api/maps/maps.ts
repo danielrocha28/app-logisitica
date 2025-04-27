@@ -1,14 +1,16 @@
 import { api } from "encore.dev/api";
 import { AreaService } from "@/services/area.service";
-import { mongodb } from "@/infra/db";
+import { MongoClientDBInit } from "@/infra/db";
 import { FastStringifyGeoJSON as stringify } from "@/utils/stringify-json.utils";
 
 import path from 'path'
 import { readFile } from 'fs/promises'
 import ejs from "ejs";
 
-const htmlTemplate = await readFile(path.join('./src/api/maps/public/map.ejs'), 'utf-8');
+const { mongodb } = await MongoClientDBInit();
 const service = new AreaService(mongodb);
+
+const htmlTemplate = await readFile(path.join('./src/template-ejs/map.ejs'), 'utf-8');
 
 export const mapArea = api.raw(
   {

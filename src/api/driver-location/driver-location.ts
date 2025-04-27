@@ -1,9 +1,9 @@
-import { mongodb } from "@/infra/db";
+import { MongoClientDBInit } from "@/infra/db";
 import { DriverLocationService } from "@/services/driver-location.service";
 import { GetDriverLocationDTO, GetDriverLocationResponse } from "@/interfaces/driver-location.interface";
 import { api } from "encore.dev/api";
 
-if (!mongodb.isConnected) { await mongodb.connect(); }
+const { mongodb } = await MongoClientDBInit();
 const service = new DriverLocationService(mongodb);
 
 export const getDriverLocation = api<GetDriverLocationDTO, GetDriverLocationResponse>(

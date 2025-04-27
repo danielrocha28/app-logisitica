@@ -1,4 +1,4 @@
-import { mongodb } from "@/infra/db";
+import { MongoClientDBInit } from "@/infra/db";
 import { OrganizationService } from "@/services/organization.service";
 import { info } from "encore.dev/log";
 import { readCsvAsync, CsvCoordinate } from 'tmlogistica-core-rs'

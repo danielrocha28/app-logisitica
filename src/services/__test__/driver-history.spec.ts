@@ -4,9 +4,9 @@ import { UserRolesEnum } from '@/interfaces/user-model.interface';
 import { DriverStatusEnum } from '@/interfaces/driver-model.interface';
 import { Driver } from '@/infra/db/schema/Driver';
 import { User } from '@/infra/db/schema/User';
-import { createMongoMemoryDBInstance } from '@/stubs/db.stub';
+import { MongoClientMemoryDBInit } from '@/stubs/db.stub';
 
-const { mongodb } = await createMongoMemoryDBInstance();
+const { mongodb } = await MongoClientMemoryDBInit();
 
 describe('DriverHistoryService', () => {
   let service: DriverHistoryService;

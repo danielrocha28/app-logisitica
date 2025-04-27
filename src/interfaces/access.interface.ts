@@ -1,4 +1,4 @@
-import { IsEmail, Min, MinLen,  } from "encore.dev/validate";
+import { IsEmail, MinLen } from "encore.dev/validate";
 
 export interface SignUpDriverDTO {
   body: {

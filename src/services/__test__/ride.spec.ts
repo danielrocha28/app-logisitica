@@ -3,9 +3,9 @@ import { RideService } from '@/services/ride.service';
 import { UserRolesEnum } from '@/interfaces/user-model.interface';
 import { DriverStatusEnum } from '@/interfaces/driver-model.interface';
 import { RideEnum } from '@/interfaces/ride-model.interface';
-import { createMongoMemoryDBInstance } from '@/stubs/db.stub';
+import { MongoClientMemoryDBInit } from '@/stubs/db.stub';
 
-const { mongodb } = await createMongoMemoryDBInstance();
+const { mongodb } = await MongoClientMemoryDBInit();
 
 describe('RideService', () => {
   let service: RideService;

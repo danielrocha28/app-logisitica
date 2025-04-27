@@ -3,9 +3,9 @@ import { AccessService } from '@/services/access.service';
 import bcrypt from 'bcrypt';
 import { JWT_EXPIRES_IN } from '@/auth/jwt';
 import { UserRolesEnum } from '@/interfaces/user-model.interface';
-import { createMongoMemoryDBInstance } from '@/stubs/db.stub';
+import { MongoClientMemoryDBInit } from '@/stubs/db.stub';
 
-const { mongodb } = await createMongoMemoryDBInstance();
+const { mongodb } = await MongoClientMemoryDBInit();
 
 describe('AccessService', () => {
   let service: AccessService;

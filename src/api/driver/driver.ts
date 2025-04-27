@@ -3,7 +3,7 @@ import { api } from "encore.dev/api";
 import * as auth from "~encore/auth";
 import { Topic } from "encore.dev/pubsub";
 
-import { mongodb } from "@/infra/db";
+import { MongoClientDBInit } from "@/infra/db";
 import {
   UpdateDriverHistoryDTO
 } from "@/interfaces/driver-history.interface";
@@ -17,7 +17,7 @@ import {
 } from "@/interfaces/driver.interface";
 import { DriverService } from "@/services/driver.service";
 
-if (!mongodb.isConnected) { await mongodb.connect(); }
+const { mongodb } = await MongoClientDBInit();
 const service = new DriverService(mongodb);
 
 export const getDriver = api<GetDriverDTO, GetDriverResponse>(

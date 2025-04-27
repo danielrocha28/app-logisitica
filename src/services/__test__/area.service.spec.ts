@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'bun:test';
 import { AreaService } from '@/services/area.service';
 
-import { createMongoMemoryDBInstance } from '@/stubs/db.stub';
+import { MongoClientMemoryDBInit } from '@/stubs/db.stub';
 
-const { mongodb } = await createMongoMemoryDBInstance();
+const { mongodb } = await MongoClientMemoryDBInit();
 
 describe('AreaService', () => {
   let service: AreaService;

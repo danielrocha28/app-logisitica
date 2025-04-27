@@ -1,12 +1,11 @@
-import { mongodb } from "@/infra/db";
+import { MongoClientDBInit } from "@/infra/db";
 import { CreateDriverDTO, CreateUserDTO, CreateUserResponse, GetMetricsDTO, GetMetricsResponse } from "@/interfaces/dashboard.interface";
 import { DashboardService } from "@/services/dashboard.service";
 import { api } from "encore.dev/api";
 import { info } from "encore.dev/log";
 import * as auth from "~encore/auth";
 
-if (!mongodb.isConnected) { await mongodb.connect(); }
-
+const { mongodb } = await MongoClientDBInit();
 const service = new DashboardService(mongodb);
 
 export const getMetrics = api<GetMetricsDTO, GetMetricsResponse>(

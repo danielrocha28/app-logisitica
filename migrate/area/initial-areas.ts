@@ -1,4 +1,4 @@
-import { mongodb } from '@/infra/db';
+import { MongoClientDBInit } from '@/infra/db';
 import { AreaGeometryTypeEnum } from '@/interfaces/area-model.interface';
 import * as fs from 'fs';
 

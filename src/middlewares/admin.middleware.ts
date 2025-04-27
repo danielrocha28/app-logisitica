@@ -1,12 +1,12 @@
-import { redis } from "@/infra/cache";
-import { mongodb } from "@/infra/db";
+import { RedisCacheInit } from "@/infra/cache";
+import { MongoClientDBInit } from "@/infra/db";
 import { User } from "@/infra/db/schema/User";
 import { UserRolesEnum } from "@/interfaces/user-model.interface";
 import { APIError, middleware } from "encore.dev/api";
 import * as auth from "~encore/auth";
 
-if (!redis.isConnected) { await redis.connect(); }
-if (!mongodb.isConnected) { await mongodb.connect(); }
+const { mongodb } = await MongoClientDBInit();
+const { redis } = await RedisCacheInit();
 
 export const AdminMiddleware = middleware({ target: { auth: true } }, async (req, next) => {
     const response = await next(req);

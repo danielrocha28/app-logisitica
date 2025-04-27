@@ -2,11 +2,6 @@ import mongoose from 'mongoose';
 import { Models, type CollectionsEnum } from './schema/index';
 import { info } from 'encore.dev/log';
 
-const mongoURI = process.env.MONGO_URI;
-if (!mongoURI) {
-  throw new Error('variable MONGO_URI not found');
-}
-
 export class MongoClient {
   public MONGO_URI: string;
   public isConnected: boolean;
@@ -43,5 +38,15 @@ export type MongoClientWithModels = MongoClient & {
   [K in keyof ModelMap]: ModelMap[K];
 };
 
-export const mongodb: MongoClientWithModels = new MongoClient(mongoURI) as MongoClientWithModels;
 export type MongoClientDB = MongoClientWithModels;
+
+export async function MongoClientDBInit() {
+  const mongoURI = process.env.MONGO_URI;
+  if (!mongoURI) {
+    throw new Error('variable MONGO_URI not found');
+  }
+
+  const mongodb: MongoClientWithModels = new MongoClient(mongoURI) as MongoClientDB;
+  await mongodb.connect();
+  return { mongodb }
+}
