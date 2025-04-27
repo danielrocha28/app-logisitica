@@ -45,4 +45,11 @@ export type MongoClientWithModelsStub = MongoClientStub & {
 };
 
 export const mongodb: MongoClientWithModelsStub = new MongoClientStub('mongodb://fake@fake') as MongoClientWithModelsStub;
-export const mongodb_memory_server : MongoClientWithModels = new MongoClient((await MongoMemoryServer.create()).getUri()) as MongoClientWithModels;
+
+export const createMongoMemoryDBInstance = async function() {
+  const db = await MongoMemoryServer.create({ dispose: { cleanup: { doCleanup: true, force: true }, enabled: true }});
+  const uri = db.getUri();
+
+  const mongodb = new MongoClient(uri) as MongoClientWithModels;
+  return { mongodb };
+}

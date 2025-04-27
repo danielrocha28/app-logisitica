@@ -19,11 +19,9 @@ export class DashboardService {
     const { email, name, role } = payload;
 
     const userAlreadyExist = await this.mongodb.User.findOne({ email });
-    if (userAlreadyExist) {
-      throw APIError.alreadyExists("Email is already registered.");
-    }
+    if (userAlreadyExist) { throw APIError.alreadyExists("Email is already registered."); }
 
-    const user = await this.mongodb.User.insertOne({
+    const user = await this.mongodb.User.create({
       email,
       name,
       role,
@@ -46,7 +44,7 @@ export class DashboardService {
   async createUserDriver(payload: CreateDriverDTO["body"]): Promise<CreateUserResponse> {
     const user = await this.createUser({ ...payload, role: UserRolesEnum.DRIVER });
 
-    await this.mongodb.Driver.insertOne({
+    await this.mongodb.Driver.create({
       userID: user.id,
       phone: payload.phone,
     });

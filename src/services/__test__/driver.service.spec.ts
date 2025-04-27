@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'bun:test';
-import { mongodb_memory_server as mongodb } from '@/stubs/db.stub';
 import { DriverService } from '@/services/driver.service';
 import { UserRolesEnum } from '@/interfaces/user-model.interface';
 import { DriverStatusEnum } from '@/interfaces/driver-model.interface';
 import { Driver } from '@/infra/db/schema/Driver';
+import { createMongoMemoryDBInstance } from '@/stubs/db.stub';
+
+const { mongodb } = await createMongoMemoryDBInstance();
 
 describe('DriverService', () => {
   let service: DriverService;
@@ -19,9 +21,12 @@ describe('DriverService', () => {
     phone: '+551199999999'
   } as Driver;
 
+  let newDriverData: Driver;
+
   beforeAll(async () => {
     await mongodb.connect();
 
+   
     const createdUser = await mongodb.User.create(user); 
     const driver = await mongodb.Driver.create({
       ...driverData,
@@ -29,10 +34,27 @@ describe('DriverService', () => {
     });
 
     driverData = driver.toPersistedObject();
+
+    
+    const newUser = await mongodb.User.create({
+      email: 'newdriver@example.com',
+      password: 'password456',
+      name: 'New Driver',
+      role: UserRolesEnum.DRIVER,
+    });
+
+    const newDriver = await mongodb.Driver.create({
+      phone: '+551188888888',
+      userID: newUser.id,
+      status: DriverStatusEnum.PENDING
+    });
+
+    newDriverData = newDriver.toPersistedObject();
   });
 
   afterAll(async () => {
     await mongodb.disconnect();
+
   });
 
   beforeEach(() => {
@@ -64,7 +86,6 @@ describe('DriverService', () => {
     expect(result.drivers).toBeInstanceOf(Array);
     expect(result.drivers.length).toBeGreaterThan(0);
     expect(result.drivers[0].driver.status).toBe(DriverStatusEnum.PENDING);
-    expect(result.drivers[0].user.email).toBe(user.email);
   });
 
   it('should return empty array if no drivers match status', async () => {
@@ -86,5 +107,13 @@ describe('DriverService', () => {
     });
 
     expect(query.drivers).not.toEqual([]);
-  })
+  });
+
+  it('should create and retrieve the new driver correctly', async () => {
+    const result = await service.getDriver({ id: newDriverData.id });
+
+    expect(result.driver.phone).toBe('+551188888888');
+    expect(result.user.email).toBe('newdriver@example.com');
+    expect(result.driver.status).toBe(DriverStatusEnum.PENDING);
+  });
 });

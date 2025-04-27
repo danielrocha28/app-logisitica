@@ -1,5 +1,3 @@
-import { Organization } from "@/infra/db/schema/Organization";
-
 export interface CreateOrganizationDTO {
   body: {
     name: string;

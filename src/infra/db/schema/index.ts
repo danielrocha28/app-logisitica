@@ -5,6 +5,7 @@ import { MODEL_NAME as RouteName, RouteModel } from "./Route"
 import { MODEL_NAME as AreaName, AreaModel } from "./Area"
 import { MODEL_NAME as OrganizationName, OrganizationModel} from "./Organization"
 import { MODEL_NAME as DriverHistoryName, DriverHistoryModel} from "./DriverHistory"
+import { MODEL_NAME as  DriverLocationName, DriverLocationModel} from "./DriverLocation" 
 
 const Models = {
   [UserModelName]: UserModel,
@@ -14,6 +15,7 @@ const Models = {
   [AreaName]: AreaModel,
   [OrganizationName]: OrganizationModel,
   [DriverHistoryName]: DriverHistoryModel,
+  [DriverLocationName]: DriverLocationModel
 };
 type CollectionsEnum = keyof typeof Models;
 

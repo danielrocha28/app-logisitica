@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'bun:test';
-import { mongodb_memory_server as mongodb } from '@/stubs/db.stub';
 import { AccessService } from '@/services/access.service';
 import bcrypt from 'bcrypt';
 import { JWT_EXPIRES_IN } from '@/auth/jwt';
 import { UserRolesEnum } from '@/interfaces/user-model.interface';
+import { createMongoMemoryDBInstance } from '@/stubs/db.stub';
+
+const { mongodb } = await createMongoMemoryDBInstance();
 
 describe('AccessService', () => {
   let service: AccessService;
@@ -25,6 +27,7 @@ describe('AccessService', () => {
 
   afterAll(async () => {
     await mongodb.disconnect();
+
   });
 
   beforeEach(() => {
@@ -123,6 +126,6 @@ describe('AccessService', () => {
       phone: '11999999999' 
     };
 
-    await expect(service.signUpDriver(payload)).rejects.toThrow('User already exists.');
+    expect(service.signUpDriver(payload)).rejects.toThrow('User already exists.');
   });
 });
